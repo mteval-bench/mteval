@@ -2,7 +2,7 @@
 
 Status: approved by the group lead (Chi) on 27/11/2026. Open points kept as defaults: one `pairs.json` file;
 suites 1..10 are the fixed evaluation design; the data license is still to be decided. Converter:
-`factory/release_v1/release/to_schema_v1.py` (10 packages converted and checked on 27/11). The quality gate
+`code/factory/release_v1/release/to_schema_v1.py` (10 packages converted and checked on 27/11). The quality gate
 (`mteval/data_loader/quality.py`) still checks the older v1.2 layout and must be updated.
 
 ## Goals
@@ -115,7 +115,8 @@ Large-tier pairs carry no relation today: the MR name implies it, and the check 
 `{"<id>": {"status": ..., "reason": ..., "t_a": s, "t_b": s}}`
 
 * `status`: `pass` (valid: the MR holds on the original program, deterministically), `fail` (the MR is violated on
-  the original), `nondet` (outputs differ between two runs), `cov_empty` (one side has no coverage), `cov_corrupt` (the program overwrote
+  the original), `nondet_or_status` (outputs differ between two runs, or a side ended abnormally; `nondet` in
+  earlier drafts, also accepted), `cov_empty` (one side has no coverage), `cov_corrupt` (the program overwrote
   the gcov counters of a side: gcovr failed or a count is above 10^9; print_tokens2), `error`.
 * Only `pass` pairs are valid; every kill list in the package is a subset of them.
 * Now: status only for SIR; large tier also has `t` (one time, not per side).
@@ -210,6 +211,10 @@ So that studies using the dataset can be compared, the README of the release fix
 * `fetch_inputs.sh` (today `fetch_sir.sh`, `fetch_grep_inputs.sh`) downloads what is not redistributed and checks
   `inputs.sha256`.
 * `README.md` names the scripts and pinned versions that produced the package (repo `factory/release_v1`).
+* `mteval dataset validate <subject> --verify-hashes` checks a package against this schema: the manifest, required
+  files and fields, `counts`, pair ids and Input encoding, `mr_spec.json`, `clean.json` statuses, kills, crashes and
+  timeouts on valid pairs only, the control build `faults/orig.json`, coverage indices, and every row of
+  `expected_metrics.json` recomputed (`mteval/dataset/schema_v1.py`; tests in `tests/data/test_schema_v1.py`).
 
 ## What changes per package
 
