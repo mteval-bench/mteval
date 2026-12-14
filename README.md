@@ -104,7 +104,7 @@ evaluated on either: neither has per-test coverage. Details: [docs/DEFECT4MR_BEN
 Python 3.10, 3.11 or 3.12 on Linux or macOS. CI runs on Ubuntu.
 
 ```bash
-git clone https://github.com/png261/mteval.git
+git clone https://github.com/mteval-bench/mteval.git
 cd mteval
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -225,7 +225,7 @@ identifier when it is. [CITATION.cff](CITATION.cff) has the same information (Gi
   author = {Nguyễn Hữu Phương and Nguyễn Khánh Chi and Dương Minh Đức and Vũ Thị Hạnh Trang and
                Nguyễn Đình Quang Anh and Nguyễn Đức Huy and Nguyễn Nho Quốc Việt and Huỳnh Quyết Thắng},
   title  = {{MTEval}: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test},
-  note   = {Manuscript in preparation. Code: \url{https://github.com/png261/mteval}},
+  note   = {Manuscript in preparation. Code: \url{https://github.com/mteval-bench/mteval}},
   year   = {2026}
 }
 
