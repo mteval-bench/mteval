@@ -131,8 +131,6 @@ mteval dataset audit ~/.cache/mteval/subjects/tcas      # errors and measured wa
 mteval evaluate --subject tcas --metric C_diff --suite-size 50 --seed 0
 ```
 
-`mteval gatekeeper` checks measured statement and differential coverage against thresholds, for use in CI
-(`mteval gatekeeper --help`).
 
 ---
 
@@ -210,6 +208,8 @@ The audit cannot prove that kills were really measured: self-consistent fabricat
 - [docs/REGISTRY.md](docs/REGISTRY.md) and [docs/METRICS.md](docs/METRICS.md): metrics and their definitions.
 - [docs/PROTOCOL.md](docs/PROTOCOL.md): evaluation protocol.
 - [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md): how to rebuild and re-check the results.
+- [INSTALL.md](INSTALL.md): requirements, library versions and install steps.
+- [REPRODUCE.md](REPRODUCE.md): a small example, recomputing the tables from stored results, and a full rerun.
 - [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md): the Defect4MR records.
 - [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md): SQLite and DuckDB profiles (figures from the earlier 2,000-mutant samples; the table above has the v1.0 numbers).
 
