@@ -42,7 +42,7 @@ MTEval provides:
 | `tests/` | Test suite (`pytest`) |
 | `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility, dataset release notes |
 | `tools/` | Maintainer scripts (publish, repro, docs generation) |
-| `factory/release_v1/` | Build-server scripts that produced the v1 dataset packages (see its README); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-factory:v1.0` |
+| `factory/release_v1/` | Build-server scripts that produced the v1 dataset packages (see its README); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` |
 
 ---
 

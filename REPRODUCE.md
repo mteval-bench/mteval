@@ -71,12 +71,12 @@ The published run took about 5.8 hours wall-clock on 16 cores. Suites use fixed 
 ## 4. Rebuild a dataset package from source (Docker)
 
 The factory image holds the toolchain of the small and medium tier (gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2). It is published
-as `ghcr.io/mteval-bench/mteval-factory:v1.0`, so only Docker is needed.
+as `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0`, so only Docker is needed.
 
 ```bash
 # from the repository root
-IMAGE=ghcr.io/mteval-bench/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test that it works (about 2 min)
-IMAGE=ghcr.io/mteval-bench/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package (25 to 40 min)
+IMAGE=ghcr.io/mteval-bench/mteval-dataset-builder:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test that it works (about 2 min)
+IMAGE=ghcr.io/mteval-bench/mteval-dataset-builder:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package (25 to 40 min)
 ```
 
 Both commands were run as written on 23/12/2026 by the `factory-image` workflow of the development repository `png261/mteval` (GitHub Actions, linux/amd64), with a copy of this image: the smoke test and the
