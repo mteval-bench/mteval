@@ -1,8 +1,8 @@
 name: dataset-builder-image
 
 # Publishes the image that rebuilds the small- and medium-tier dataset packages (factory/release_v1/Dockerfile) under the
-# name mteval-dataset-builder. It is the image first published as mteval-factory on 17/12/2026, copied by digest, so both
-# names resolve to the same content. The rebuild check then runs the commands of REPRODUCE.md, section 4, with it.
+# name mteval-dataset-builder, pinned by digest (the image first published as mteval-factory on 17/12/2026; that package
+# name was removed on 23/12/2026). The rebuild check then runs the commands of REPRODUCE.md, section 4, with it.
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +21,7 @@ permissions:
   packages: write
 
 env:
-  SOURCE: ghcr.io/mteval-bench/mteval-factory@sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924
+  SOURCE: ghcr.io/mteval-bench/mteval-dataset-builder@sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924
   TARGET: ghcr.io/mteval-bench/mteval-dataset-builder:v1.0
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Copy the image (all platforms) and check the digest
+      - name: Tag the pinned digest as v1.0 (all platforms) and check the digest
         run: |
           docker buildx imagetools create --tag "$TARGET" "$SOURCE"
           got=$(docker buildx imagetools inspect "$TARGET" --format '{{json .Manifest}}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["digest"])')
