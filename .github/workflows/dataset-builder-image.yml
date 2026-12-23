@@ -1,0 +1,51 @@
+name: dataset-builder-image
+
+# Publishes the image that rebuilds the small- and medium-tier dataset packages (factory/release_v1/Dockerfile) under the
+# name mteval-dataset-builder. It is the image first published as mteval-factory on 17/12/2026, copied by digest, so both
+# names resolve to the same content. The rebuild check then runs the commands of REPRODUCE.md, section 4, with it.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: smoke = quick test on 200 pairs; full = the whole tcas package
+        type: choice
+        options: [smoke, full]
+        default: smoke
+  push:
+    paths:
+      - ".github/workflows/dataset-builder-image.yml"
+      - "factory/release_v1/**"
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  SOURCE: ghcr.io/mteval-bench/mteval-factory@sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924
+  TARGET: ghcr.io/mteval-bench/mteval-dataset-builder:v1.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Copy the image (all platforms) and check the digest
+        run: |
+          docker buildx imagetools create --tag "$TARGET" "$SOURCE"
+          got=$(docker buildx imagetools inspect "$TARGET" --format '{{json .Manifest}}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["digest"])')
+          echo "digest: $got"
+          test "$got" = "${SOURCE##*@}"
+
+  rebuild-check:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild tcas and compare with the published package
+        run: IMAGE=$TARGET bash factory/release_v1/sir/rebuild_check.sh tcas "--${{ inputs.mode || 'smoke' }}"
