@@ -58,42 +58,22 @@
  "creator": [
   {
    "@type": "sc:Person",
-   "name": "Nguyễn, Hữu Phương",
+   "name": "Nguyen, Huu-Phuong",
    "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
   },
   {
    "@type": "sc:Person",
-   "name": "Nguyễn, Khánh Chi",
+   "name": "Nguyen, Khanh-Chi",
    "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
   },
   {
    "@type": "sc:Person",
-   "name": "Dương, Minh Đức",
+   "name": "Duong, Minh-Duc",
    "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
   },
   {
    "@type": "sc:Person",
-   "name": "Vũ, Thị Hạnh Trang",
-   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
-  },
-  {
-   "@type": "sc:Person",
-   "name": "Nguyễn, Đình Quang Anh",
-   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
-  },
-  {
-   "@type": "sc:Person",
-   "name": "Nguyễn, Đức Huy",
-   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
-  },
-  {
-   "@type": "sc:Person",
-   "name": "Nguyễn, Nho Quốc Việt",
-   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
-  },
-  {
-   "@type": "sc:Person",
-   "name": "Huỳnh, Quyết Thắng",
+   "name": "Huynh, Quyet-Thang",
    "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
   }
  ],
