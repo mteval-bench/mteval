@@ -73,6 +73,26 @@
   },
   {
    "@type": "sc:Person",
+   "name": "Vu, Thi-Hanh-Trang",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyen, Dinh-Quang-Anh",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyen, Duc-Huy",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyen, Nho-Quoc-Viet",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
    "name": "Huynh, Quyet-Thang",
    "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
   }

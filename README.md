@@ -1,17 +1,17 @@
 # MTEval: Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria
 
-[![Release](https://img.shields.io/github/v/release/mteval-bench/mteval)](https://github.com/mteval-bench/mteval/releases/tag/v1.1)
+[![Release](https://img.shields.io/github/v/release/mteval-bench/mteval)](https://github.com/mteval-bench/mteval/releases/tag/v1.1.1)
 [![Dataset DOI](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://doi.org/10.5281/zenodo.24424157)
 [![Tests](https://github.com/mteval-bench/mteval/actions/workflows/tests.yml/badge.svg)](https://github.com/mteval-bench/mteval/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
 
 > **Official repository and research artifact** for the paper
-> *"MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"* (Vietnamese; manuscript in preparation), by Nguyen Huu-Phuong, Nguyen Khanh-Chi, Duong Minh-Duc
-> and Huynh Quyet-Thang
+> *"MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"* (Vietnamese; manuscript in preparation), by Nguyen Huu-Phuong, Nguyen Khanh-Chi, Duong Minh-Duc,
+> Vu Thi-Hanh-Trang, Nguyen Dinh-Quang-Anh, Nguyen Duc-Huy, Nguyen Nho-Quoc-Viet and Huynh Quyet-Thang
 > (School of Information and Communications Technology, Hanoi University of Science and Technology).
 > The dataset is on Zenodo: [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157) (v1.0, CC-BY-4.0).
-> This repository's [v1.1 release](https://github.com/mteval-bench/mteval/releases/tag/v1.1) is the code that goes with it.
+> This repository's [v1.1.1 release](https://github.com/mteval-bench/mteval/releases/tag/v1.1.1) is the code that goes with it.
 
 ---
 
@@ -222,14 +222,14 @@ identifier when it is. [CITATION.cff](CITATION.cff) has the same information (Gi
 
 ```bibtex
 @unpublished{mteval2026paper,
-  author = {{Nguyen Huu-Phuong} and {Nguyen Khanh-Chi} and {Duong Minh-Duc} and {Huynh Quyet-Thang}},
+  author = {{Nguyen Huu-Phuong} and {Nguyen Khanh-Chi} and {Duong Minh-Duc} and {Vu Thi-Hanh-Trang} and {Nguyen Dinh-Quang-Anh} and {Nguyen Duc-Huy} and {Nguyen Nho-Quoc-Viet} and {Huynh Quyet-Thang}},
   title  = {{MTEval}: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test},
   note   = {Manuscript in preparation. Code: \url{https://github.com/mteval-bench/mteval}},
   year   = {2026}
 }
 
 @misc{mteval2026dataset,
-  author    = {{Nguyen Huu-Phuong} and {Nguyen Khanh-Chi} and {Duong Minh-Duc} and {Huynh Quyet-Thang}},
+  author    = {{Nguyen Huu-Phuong} and {Nguyen Khanh-Chi} and {Duong Minh-Duc} and {Vu Thi-Hanh-Trang} and {Nguyen Dinh-Quang-Anh} and {Nguyen Duc-Huy} and {Nguyen Nho-Quoc-Viet} and {Huynh Quyet-Thang}},
   title     = {{MTEval} v1: Metamorphic Test Pairs, Coverage and Mutant Kill Matrices},
   publisher = {Zenodo},
   version   = {v1.0},
