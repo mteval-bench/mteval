@@ -33,7 +33,7 @@ as in Ba et al.
 - The pair inputs are real SQLancer logs for SQLite and DuckDB (one generated database per pool) and YinYang/SAE
   formulas for Z3; every pair has its own source input.
 - Treat `telemetry["kill_matrix"]` as an **upper bound** of the ground truth and prefer `telemetry["kill_matrix_strict"]`: a crash in one arm changes the output and looks like an MR violation.
-- Only 20-32% of the mutants are ever executed. Scores over all mutants (`MS_mt`) are compressed; use `MS_mt_rel`, or restrict to `telemetry["mutant_reached"]`.
+- Only 20-32% of the mutants are ever executed. Scores over all mutants (`MS_mt`) are compressed; use `MS_mt_rel_strict` (the paper's ground truth) or `MS_mt_rel`, or restrict to `telemetry["mutant_reached"]`.
 - `MS_mt_crash` and `MR_FDR` count crashes as detections, so the crash-dominated mutants inflate them (`telemetry["mutant_crash_dominated"]`).
 - k-MR adequacy with k >= 2 is undefined here: no source query is shared across MRs.
 

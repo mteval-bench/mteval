@@ -68,6 +68,6 @@ report.to_dict()              # JSON-serialisable
 ## Loader support for the warnings
 
 `Subject` exposes the corresponding data views: `telemetry["kill_matrix"]` (as shipped),
-`telemetry["kill_matrix_strict"]` (kills minus crash cells), `telemetry["crash_matrix"]` (crashes and
+`telemetry["kill_matrix_strict"]` (kills minus crash and timeout cells), `telemetry["crash_matrix"]` (crashes and
 timeouts, including the `timedout` field), `telemetry["mutant_reached"]`, `telemetry["mutant_crash_dominated"]`
 and `telemetry["mutant_valid"]`.

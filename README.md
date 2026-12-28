@@ -54,9 +54,9 @@ package are in [`mteval/data/catalog.json`](mteval/data/catalog.json); the numbe
 
 | Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed | Reached by a pair | Package |
 |:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|
-| **SQLite** | Large | DBMS | 6 | 6,000 (6,000) | 19,328 (all but 33) | 960 | 32% | `mteval_sqlite_v1.tar.gz` (761.3 MB) |
-| **DuckDB** | Large | DBMS | 6 | 6,000 (5,990) | 14,328 (all but 35) | 940 | 28% | `mteval_duckdb_v1.tar.gz` (753.7 MB) |
-| **Z3** | Large | SMT solver | 3 | 3,000 (2,138) | 6,628 (all) | 125 | 20% | `mteval_z3_v1.tar.gz` (595.5 MB) |
+| **SQLite** | Large | DBMS | 6 | 6,000 (6,000) | 19,328 (all but 33) | 732 | 32% | `mteval_sqlite_v1.tar.gz` (761.3 MB) |
+| **DuckDB** | Large | DBMS | 6 | 6,000 (5,990) | 14,328 (all but 35) | 613 | 28% | `mteval_duckdb_v1.tar.gz` (753.7 MB) |
+| **Z3** | Large | SMT solver | 3 | 3,000 (2,138) | 6,628 (all) | 96 | 20% | `mteval_z3_v1.tar.gz` (595.5 MB) |
 | **grep** | Medium | Text processing | 6 | 3,000 (3,000) | 2,986 (all) | 368 | 53% | `mteval_grep_v1.tar.gz` (23.0 MB) |
 | **replace** | Small (SIR) | Text processing | 3 | 3,007 (2,997) | 303 | 121 | 96% | `mteval_replace_v1.tar.gz` (3.8 MB) |
 | **print_tokens** | Small (SIR) | Text processing | 3 | 6,673 (6,384) | 158 | 72 | 94% | `mteval_printtokens_v1.tar.gz` (5.2 MB) |
@@ -66,7 +66,7 @@ package are in [`mteval/data/catalog.json`](mteval/data/catalog.json); the numbe
 | **tot_info** | Small (SIR) | Numerical | 3 | 1,463 (1,459) | 221 | 89 | 96% | `mteval_totinfo_v1.tar.gz` (1.4 MB) |
 | **tcas** | Small (SIR) | Control logic | 3 | 4,089 (4,082) | 87 | 49 | 92% | `mteval_tcas_v1.tar.gz` (0.8 MB) |
 
-> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash and timeout cells and, for Z3, SAE pairs: SQLite 732, DuckDB 613, Z3 96 (the counts of the other subjects do not change). CVC4 was withdrawn on 6 December 2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+> *Killed: mutants killed by at least one valid pair, as in the paper: crash and timeout cells and, for Z3, SAE pairs do not count (2,295 in total). With them, the packages hold 960 killed mutants for SQLite, 940 for DuckDB and 125 for Z3; the other subjects do not change. CVC4 was withdrawn on 6 December 2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict`; the paper's ground truth is `MS_mt_rel_strict`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 The record also carries `defect4mr_scientific.tar.gz`, a package in MTEval format built from Defect4MR (see below).
 Release notes of the packages: [docs/release_v1/CHANGELOG.md](docs/release_v1/CHANGELOG.md); datasheet:
@@ -138,7 +138,7 @@ mteval dataset validate ~/.cache/mteval/subjects/tcas   # package layout
 mteval dataset audit ~/.cache/mteval/subjects/tcas      # errors and measured warnings
 
 # Score one metric on a random suite of k pairs (the subject must be downloaded first)
-mteval evaluate --subject tcas --metric C_diff --suite-size 50 --seed 0
+mteval evaluate --subject tcas --metric MC_line --suite-size 50 --seed 0
 ```
 
 
@@ -154,8 +154,8 @@ subject = mteval.load_subject("tcas")          # downloads the package if it is 
 print(subject)                                  # <Subject: tcas (MRs: 3, Mutants: 87, Telemetry: [...])>
 
 suite = np.array([0, 1, 5, 12, 18, 24, 42])     # pair indices
-print(subject.evaluate_metric("C_diff", suite))
-scores = subject.evaluate_all_metrics(suite, metric_names=["C_stmt", "C_diff", "mc_hit"])
+print(subject.evaluate_metric("MC_line", suite))
+scores = subject.evaluate_all_metrics(suite, metric_names=["C_branch", "MC_line", "BCMD"])
 ```
 
 Without `metric_names`, `evaluate_all_metrics` runs every registered metric.
@@ -214,15 +214,15 @@ The audit cannot prove that kills were really measured: self-consistent fabricat
 
 ## Documentation
 
-- [docs/DATASET_SPEC.md](docs/DATASET_SPEC.md) and [docs/PACKAGE_SCHEMA_v1.md](docs/PACKAGE_SCHEMA_v1.md): package layout and schema.
+- [docs/PACKAGE_SCHEMA_v1.md](docs/PACKAGE_SCHEMA_v1.md): layout and schema of the published packages ([docs/DATASET_SPEC.md](docs/DATASET_SPEC.md) is an earlier design, kept for reference).
 - [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md): what the dataset audit checks.
-- [docs/REGISTRY.md](docs/REGISTRY.md) and [docs/METRICS.md](docs/METRICS.md): metrics and their definitions.
+- [docs/REGISTRY.md](docs/REGISTRY.md): all metrics with their sources; [docs/METRICS.md](docs/METRICS.md): formulas of the project-defined metrics and of the mutation scores.
 - [docs/PROTOCOL.md](docs/PROTOCOL.md): evaluation protocol.
 - [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md): how to rebuild and re-check the results.
 - [INSTALL.md](INSTALL.md): requirements, library versions and install steps.
 - [REPRODUCE.md](REPRODUCE.md): a small example, recomputing the tables from stored results, and a full rerun.
 - [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md): the Defect4MR records.
-- [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md): SQLite and DuckDB profiles (figures from the earlier 2,000-mutant samples; the table above has the v1.0 numbers).
+- [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md): profiles of the three large subjects (SQLite, DuckDB, Z3) in v1.0.
 
 ---
 
