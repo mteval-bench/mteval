@@ -1,11 +1,11 @@
 # MTEval Test Adequacy Metrics & Formulations
 
-> **Status.** This document describes the ten criteria of the first design. The registry now holds 64 measures; the full list, with the source paper and verification of each, is the generated [REGISTRY.md](REGISTRY.md). The measures the paper evaluates (MC, BCMD, k-MR, TSDm, TD and the coverage baselines) are defined in the paper, Section II-B.
+> **Status.** This document describes the ten criteria of the first design. Most of them are defined by this project and the paper does not evaluate them. The registry now holds 74 metrics; the full list, with the source paper and verification of each, is the generated [REGISTRY.md](REGISTRY.md). The measures the paper evaluates (MC, BCMD, k-MR, TSDm, TD and the coverage baselines) are defined in the paper, Section II-B; their formulas are in the [README](../README.md#selected-adequacy-metrics).
 
 [![Metrics](https://img.shields.io/badge/Adequacy_Criteria-10_Standardized-blue.svg)](METRICS.md)
 [![Category](https://img.shields.io/badge/Category-Structural%20%7C%20Metamorphic%20%7C%20Diversity-orange.svg)](METRICS.md)
 
-This document provides formal mathematical definitions, algorithmic properties, and implementation details for the 10 test adequacy criteria implemented in **MTEval**.
+This document provides formal mathematical definitions, algorithmic properties, and implementation details for the ten criteria of the first design, the project baselines and the mutation scores.
 
 ---
 
@@ -76,7 +76,7 @@ Standard structural coverage suffers from **Common Path Blindness**: test pairs 
 
 ### 4. Classical & Literature Baseline Criteria
 
-Reference points and controls. Only `C_diff` (= MC of Ba et al., ISSTA 2026) and the hit-count variant `C_hit_diff` (an option of the authors' artifact, not described in the paper text) come from the literature. `C_gain`, `C_common`, `C_pair`, `C_sub`, `C_random` and `C_diff_entropy` are defined by this project. The registry reference ([REGISTRY.md](REGISTRY.md)) lists the source and how it was verified for every metric:
+Reference points and controls. Only `C_diff` (= MC of Ba et al., ISSTA 2026) and the hit-count variant `C_hit_diff` (an option of the authors' artifact, not described in the paper text) come from the literature. `C_gain`, `C_common`, `C_pair`, `C_sub`, `C_random`, `C_size` and `C_diff_entropy` are defined by this project. The registry reference ([REGISTRY.md](REGISTRY.md)) lists the source and how it was verified for every metric:
 
 - **Follow-up Code Coverage Gain ($C_{\text{gain}}$ / $\text{followup\_gain}$)**:
   Measures the asymmetric code expansion unlocked specifically by the follow-up input:
@@ -90,9 +90,12 @@ Reference points and controls. Only `C_diff` (= MC of Ba et al., ISSTA 2026) and
   Measures the proportion of program entities where execution frequencies differ across arms:
   $$C_{\text{hit\_diff}}(T) = \frac{|\{e \mid \exists p=(t_{\text{src}}, t_{\text{fol}}) \in T, \text{hits}(t_{\text{src}}, e) \neq \text{hits}(t_{\text{fol}}, e)\}|}{N_{\text{entities}}}$$
 
-- **Random Sampling Control Baseline ($C_{\text{random}}$ / $\text{random\_baseline}$)**:
-  Empirical null-hypothesis baseline corresponding to uniform random test suite selection:
-  $$C_{\text{random}}(T) = \frac{|T|}{N_{\text{pool}}}$$
+- **Random Baseline ($C_{\text{random}}$ / $\text{random\_baseline}$)**:
+  A uniform score on $[0, 1]$, drawn deterministically from the seed and the pair indices of the suite. It ignores the content of the suite, so its $\tau_b$ is about 0.
+
+- **Suite-Size Baseline ($C_{\text{size}}$)**:
+  The suite size as a fraction of the pool:
+  $$C_{\text{size}}(T) = \frac{|T|}{N_{\text{pool}}}$$
 
 - **Differential Entropy Coverage ($C_{\text{diff\_entropy}}$ [★ NOVEL METHOD])**:
   Weights metamorphic differential coverage by the Shannon entropy of execution frequencies, penalizing trivial branch toggling while rewarding deep loop/recursion exploration:
@@ -107,14 +110,15 @@ A mutant $m$ is **killed** by pair $t$ when running $t$ on $m$ violates the MR o
 
 | Identifier | Module | Definition |
 |:---|:---|:---|
-| `MS_mt` | `mutation.py` | $\lvert\{m \in M : \exists t \in T \text{ violating } MR(t) \text{ on } m\}\rvert / \lvert M\rvert$ |
-| `MS_mt_crash` | `mutation.py` | as `MS_mt`, crashes / timeouts also count as kills |
-| `MS_mt_rel` | `mutation.py` | denominator = mutants killed by the whole pool (excludes likely-equivalent mutants) |
-| `MS_mt_min` | `mutation.py` | over the minimal (subsumption) mutant set, Ammann et al. ICST 2014 |
-| `MR_div` | `mr_diversity.py` | mean MUT-model diversity over pairs of MRs used in $T$ (Xie et al., SQJ 2024) |
-| `MR_FDR` | `fault_detection.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills or crashes } m\}\rvert / \lvert M\rvert$ (crashes count as detection, Liu et al. TSE 2014) |
-| `MR_FDR_mr` | `fault_detection.py` | as `MR_FDR`, MR violations only |
-| `FDR_pair` | `fault_detection.py` | $\frac{1}{\lvert T\rvert \lvert M\rvert}\sum_{t \in T} \lvert\{m : t \text{ kills } m\}\rvert$ |
+| `MS_mt` | `fault/ms_mt.py` | $\lvert\{m \in M : \exists t \in T \text{ violating } MR(t) \text{ on } m\}\rvert / \lvert M\rvert$ |
+| `MS_mt_crash` | `fault/ms_mt_crash.py` | as `MS_mt`, crashes / timeouts also count as kills |
+| `MS_mt_rel` | `fault/ms_mt_rel.py` | denominator = mutants killed by the whole pool (excludes likely-equivalent mutants) |
+| `MS_mt_rel_strict` | `fault/ms_mt_rel_strict.py` | as `MS_mt_rel`, without the kill cells that also crash or time out and, for Z3, without SAE pairs: **the paper's ground truth (MS)** |
+| `MS_mt_min` | `fault/ms_mt_min.py` | over the minimal (subsumption) mutant set, Ammann et al. ICST 2014 |
+| `MR_div` | `diversity/mr_div.py` | mean MUT-model diversity over pairs of MRs used in $T$ (Xie et al., SQJ 2024) |
+| `MR_FDR` | `fault/mr_fdr.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills or crashes } m\}\rvert / \lvert M\rvert$ (crashes count as detection, Liu et al. TSE 2014) |
+| `MR_FDR_mr` | `fault/mr_fdr_mr.py` | as `MR_FDR`, MR violations only |
+| `FDR_pair` | `fault/fdr_pair.py` | $\frac{1}{\lvert T\rvert \lvert M\rvert}\sum_{t \in T} \lvert\{m : t \text{ kills } m\}\rvert$ |
 
 **MUT model / MR diversity.** For every MR $r$ the kill-rate table is $R[r,m] = \lvert\{t \in P_r : t \text{ kills } m\}\rvert / \lvert P_r\rvert$ and the killed set is $K_r = \{m : R[r,m] > 0\}$. Diversity between two MRs is the Jaccard distance $1 - \lvert K_i \cap K_j\rvert / \lvert K_i \cup K_j\rvert$. The exact formula of the (paywalled) MUT Model paper could not be verified; `mut_model()` exposes the table for alternative distances.
 

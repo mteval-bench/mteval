@@ -42,7 +42,7 @@ Follows "Datasheets for Datasets" (Gebru et al., CACM 64(12), 2021). Package for
   the original. A pair kills a mutant when its MR relation is violated on the mutant.
 * **Checks.** Harness verdicts against the artifact (kit verify), SIR fault matrices (99.85-100 %), Table 4 of Ba et
   al. (line, MC, MS per MR), audits of every package, MANIFEST checksums.
-* **Period.** 16-27 November 2026.
+* **Period.** 16-27 November 2026; the whole mutant populations of Z3, DuckDB, grep and SQLite were run up to 7 December 2026.
 
 ## Preprocessing
 
