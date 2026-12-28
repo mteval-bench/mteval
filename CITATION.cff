@@ -45,9 +45,9 @@ identifiers:
     description: "MTEval v1.0 dataset (Zenodo)"
 preferred-citation:
   type: unpublished
-  title: "MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"
+  title: "MTEval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing"
   year: 2026
-  languages: ["vi"]
+  languages: ["en"]
   notes: "Manuscript in preparation."
   url: "https://github.com/mteval-bench/mteval"
   authors:

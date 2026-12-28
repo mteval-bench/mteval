@@ -1,17 +1,17 @@
 # MTEval: Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria
 
-[![Release](https://img.shields.io/github/v/release/mteval-bench/mteval)](https://github.com/mteval-bench/mteval/releases/tag/v1.1.1)
+[![Release](https://img.shields.io/github/v/release/mteval-bench/mteval)](https://github.com/mteval-bench/mteval/releases/latest)
 [![Dataset DOI](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://doi.org/10.5281/zenodo.24424157)
 [![Tests](https://github.com/mteval-bench/mteval/actions/workflows/tests.yml/badge.svg)](https://github.com/mteval-bench/mteval/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
 
 > **Official repository and research artifact** for the paper
-> *"MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"* (Vietnamese; manuscript in preparation), by Nguyen Huu-Phuong, Nguyen Khanh-Chi, Duong Minh-Duc,
+> *"MTEval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing"* (manuscript in preparation), by Nguyen Huu-Phuong, Nguyen Khanh-Chi, Duong Minh-Duc,
 > Vu Thi-Hanh-Trang, Nguyen Dinh-Quang-Anh, Nguyen Duc-Huy, Nguyen Nho-Quoc-Viet and Huynh Quyet-Thang
 > (School of Information and Communications Technology, Hanoi University of Science and Technology).
 > The dataset is on Zenodo: [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157) (v1.0, CC-BY-4.0).
-> This repository's [v1.1.1 release](https://github.com/mteval-bench/mteval/releases/tag/v1.1.1) is the code that goes with it.
+> The code that goes with it is in this repository's [releases](https://github.com/mteval-bench/mteval/releases).
 
 ---
 
@@ -25,7 +25,7 @@ MTEval provides:
 
 - **A benchmark** of 11 C/C++ subjects in three scale tiers (SQLite, DuckDB and Z3; grep; seven SIR programs):
   metamorphic test pairs labelled with their MR, per-side coverage of each pair, and measured pair × mutant kill matrices.
-- **71 registered adequacy metrics** (`mteval metrics`). Each one declares the paper it comes from and how it was
+- **74 registered adequacy metrics** (`mteval metrics`). Each one declares the paper it comes from and how it was
   checked, or that it is new to this project; see [docs/REGISTRY.md](docs/REGISTRY.md).
 - **Meta-metrics and statistics** to score metrics against fault detection: Kendall/Spearman and size-controlled
   correlations, decision metrics, random-effects pooling across subjects, paired bootstrap and Holm correction.
@@ -49,7 +49,7 @@ MTEval provides:
 ## Benchmark (dataset v1.0)
 
 Zenodo record [`10.5281/zenodo.24424157`](https://doi.org/10.5281/zenodo.24424157), version `v1.0`, published
-09/12/2026 under CC-BY-4.0: 11 subjects, 52,092 pairs (49,604 valid), 44,403 mutants. The MD5 and SHA-256 of every
+9 December 2026 under CC-BY-4.0: 11 subjects, 52,092 pairs (49,604 valid), 44,403 mutants. The MD5 and SHA-256 of every
 package are in [`mteval/data/catalog.json`](mteval/data/catalog.json); the numbers below were counted from the packages.
 
 | Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed | Reached by a pair | Package |
@@ -66,7 +66,7 @@ package are in [`mteval/data/catalog.json`](mteval/data/catalog.json); the numbe
 | **tot_info** | Small (SIR) | Numerical | 3 | 1,463 (1,459) | 221 | 89 | 96% | `mteval_totinfo_v1.tar.gz` (1.4 MB) |
 | **tcas** | Small (SIR) | Control logic | 3 | 4,089 (4,082) | 87 | 49 | 92% | `mteval_tcas_v1.tar.gz` (0.8 MB) |
 
-> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash cells and, for Z3, SAE pairs: SQLite 735, DuckDB 615, Z3 96 (the other subjects have no crash-only kills). CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash and timeout cells and, for Z3, SAE pairs: SQLite 732, DuckDB 613, Z3 96 (the counts of the other subjects do not change). CVC4 was withdrawn on 6 December 2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 The record also carries `defect4mr_scientific.tar.gz`, a package in MTEval format built from Defect4MR (see below).
 Release notes of the packages: [docs/release_v1/CHANGELOG.md](docs/release_v1/CHANGELOG.md); datasheet:
@@ -102,6 +102,16 @@ evaluated on either: neither has per-test coverage. Details: [docs/DEFECT4MR_BEN
 ## Getting started
 
 Python 3.10, 3.11 or 3.12 on Linux or macOS. CI runs on Ubuntu.
+
+To use the package and the command line, install it from GitHub:
+
+```bash
+pip install "git+https://github.com/mteval-bench/mteval.git@v1.1.1"
+```
+
+MTEval is not on PyPI: `pip install mteval` installs an unrelated machine-translation tool.
+
+To run the experiments or work on the code, install from source:
 
 ```bash
 git clone https://github.com/mteval-bench/mteval.git
@@ -164,7 +174,7 @@ for f in report.warnings:    # measured biases: read before trusting the kill ma
 
 ## Selected adequacy metrics
 
-The registry has 71 metrics; [docs/REGISTRY.md](docs/REGISTRY.md) (generated from the code) is the authoritative list,
+The registry has 74 metrics; [docs/REGISTRY.md](docs/REGISTRY.md) (generated from the code) is the authoritative list,
 with each metric's source and fidelity. Some of them:
 
 | Category | Metric | Formula Summary | Purpose / Intuition |
@@ -223,7 +233,7 @@ identifier when it is. [CITATION.cff](CITATION.cff) has the same information (Gi
 ```bibtex
 @unpublished{mteval2026paper,
   author = {{Nguyen Huu-Phuong} and {Nguyen Khanh-Chi} and {Duong Minh-Duc} and {Vu Thi-Hanh-Trang} and {Nguyen Dinh-Quang-Anh} and {Nguyen Duc-Huy} and {Nguyen Nho-Quoc-Viet} and {Huynh Quyet-Thang}},
-  title  = {{MTEval}: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test},
+  title  = {{MTEval}: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing},
   note   = {Manuscript in preparation. Code: \url{https://github.com/mteval-bench/mteval}},
   year   = {2026}
 }
