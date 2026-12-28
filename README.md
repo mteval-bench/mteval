@@ -174,28 +174,29 @@ for f in report.warnings:    # measured biases: read before trusting the kill ma
 
 ## Selected adequacy metrics
 
-The registry has 74 metrics; [docs/REGISTRY.md](docs/REGISTRY.md) (generated from the code) is the authoritative list,
-with each metric's source and fidelity. Some of them:
+These are the metrics the paper evaluates: branch coverage as the baseline, and five published measures, one per original
+paper. A test suite $T$ is a set of test pairs $t = (t_a, t_b)$, where $t_a$ is the source input and $t_b$ the follow-up input.
 
-| Category | Metric | Formula Summary | Purpose / Intuition |
-|:---|:---:|:---|:---|
-| **Structural** | $C_{\text{stmt}}$ | $\frac{\vert\bigcup Lines(t)\vert}{N_{\text{lines}}}$ | Proportion of instrumented program statements executed. |
-| **Structural** | $C_{\text{branch}}$ | $\frac{\vert\bigcup Branches(t)\vert}{N_{\text{branches}}}$ | Proportion of conditional control-flow branches taken. |
-| **Structural** | $C_{\text{func}}$ | $\frac{\vert\bigcup Functions(t)\vert}{N_{\text{functions}}}$ | Proportion of functions/procedures invoked. |
-| **Metamorphic** | $C_{\text{diff}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \oplus Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Differential XOR coverage: **mitigates Common Path Blindness**. |
-| **Metamorphic** | $C_{\text{pair}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Joint co-execution of entities across both metamorphic arms. |
-| **Metamorphic** | $C_{\text{sub}}$ | $\frac{\vert\text{Killed}(T) \cap \mathcal{M}_{\text{min}}\vert}{\vert\mathcal{M}_{\text{min}}\vert}$ | Mutation kill ratio restricted to the dynamically minimal subsumption basis. |
-| **Baselines** | $C_{\text{gain}}$ | $\frac{\vert\bigcup (Cov(t_{\text{fol}}) \setminus Cov(t_{\text{src}}))\vert}{N_{\text{entities}}}$ | **Follow-up Code Coverage Gain** (`followup_gain`). |
-| **Baselines** | $C_{\text{common}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | **Common Path Coverage** (`cov_common`). |
-| **Baselines** | $C_{\text{hit\_diff}}$ | $\frac{\vert\{e \mid hits(t_{\text{src}}, e) \ne hits(t_{\text{fol}}, e)\}\vert}{N_{\text{entities}}}$ | **Hit-Count Differential Coverage** (`mc_hit`). |
-| **Baselines** | $C_{\text{random}}$ | $\frac{\vert T\vert}{N_{\text{pool}}}$ | **Random Sampling Control Baseline** (`random_baseline`). |
-| **Diversity** | $D_{\text{exec}}$ | $\frac{2}{k(k-1)}\sum J_{\text{cov}}(p_i, p_j)$ | Mean pairwise Jaccard distance over execution traces. |
-| **Diversity** | $D_{\text{dist}}$ | $\frac{2}{k(k-1)}\sum D_{\text{input}}(p_i, p_j)$ | Mean pairwise normalized edit/token distance over test inputs. |
-| **Diversity** | $D_{\text{info}}$ | $-\sum \pi(e) \log_2 \pi(e)$ | Shannon entropy of execution frequency across program entities. |
-| **Composite** | $A_{\text{comp}}$ | $w_1 C_{\text{diff}} + w_2 D_{\text{exec}} + w_3 C_{\text{sub}}$ | Multi-dimensional composite adequacy score. |
-| **Novel Method**| $C_{\text{diff\_entropy}}$ | $C_{\text{diff}} \times (0.6 + 0.4 H_{\text{freq}})$ | **Differential Entropy Coverage** [★ Proposed Method]. |
+| Group | Measure | Name in MTEval | Score of $T$ | Source |
+|:---|:---|:---|:---|:---|
+| Traditional coverage | Branch coverage (baseline) | `C_branch` | $\frac{1}{\vert E\vert}\left\vert\bigcup_{t\in T}\left(Cov(t_a)\cup Cov(t_b)\right)\right\vert$, branches | [Asrafi et al. 2011](https://doi.org/10.1109/SSIRI.2011.21) |
+| Differential coverage | Metamorphic Coverage (MC) | `MC_line` | $\frac{1}{\vert E\vert}\left\vert\bigcup_{t\in T}\left(Cov(t_a)\triangle Cov(t_b)\right)\right\vert$, lines | [Ba et al. 2026](https://doi.org/10.1145/3832104) |
+| Differential coverage | Branch coverage Manhattan distance (BCMD) | `BCMD` | $\frac{1}{\vert T\vert}\sum_{t\in T}\left\vert Cov(t_a)\triangle Cov(t_b)\right\vert$, branches | [Cao et al. 2013](https://doi.org/10.1109/QSIC.2013.43) |
+| MR-aware | k-MR, with $q = 3$ | `A_kMR3_branch` | $\frac{1}{\vert E\vert}\sum_{e\in E}\max_{t\in T: e\in Cov(t_a)}\min\left(\frac{n_T(t_a)}{q}, 1\right)$, branches | [Fu et al. 2024](https://doi.org/10.48550/arXiv.2412.20692) |
+| Input diversity | Textual diversity (TD) | `TD_tfidf` + `TD_lexical` | $\frac{1}{\vert T\vert}\sum_{t\in T}\left[1-\cos\left(v(t_a),v(t_b)\right)+\frac{\vert W(t_a)\cup W(t_b)\vert}{w(t_a)+w(t_b)}\right]$ | [Giramata et al. 2025](https://doi.org/10.1109/AITest66680.2025.00031) |
+| Input diversity | Test Set Diameter (TSDm) | `TSDm` | $\max_{0\le i\le\vert T\vert-2}\frac{Z(Y_i)-\min_{y\in Y_i}Z(y)}{\max_{y\in Y_i}Z(Y_i\setminus\lbrace y\rbrace)}$ | [Feldt et al. 2016](https://doi.org/10.1109/ICST.2016.33) |
 
-Definitions: [docs/METRICS.md](docs/METRICS.md).
+- $Cov(t)$: the code elements (lines or branches) that input $t$ executes; $E$: all code elements; $\triangle$: symmetric difference.
+- $n_T(t_a)$: the number of MRs in $T$ that use the source input $t_a$. The original paper names the threshold $k$ instead of $q$.
+- $v$: TF-IDF vector; $W$: set of distinct words; $w$: number of words. TD uses two of the six original components; the others need language models.
+- $Z$: compressed size; $Y_0$: the inputs of all pairs in $T$; $Y_{i+1}$: $Y_i$ without the element whose removal leaves the largest compressed size.
+
+The paper also reports variants as robustness checks: line coverage (`C_line`), MC on branches and functions (`MC_branch`, `MC_func`),
+hit-count differences (`mc_hit`), the other distances of Cao et al. (`SCMD`, `SFHD`, `BFHD`), k-MR with $q = 1$ (`A_kMR1_branch`)
+and edit distance (`TD_levenshtein`).
+
+The registry has 74 metrics in total, including project-defined ones that the paper does not evaluate.
+[docs/REGISTRY.md](docs/REGISTRY.md) (generated from the code) lists them all, with the source and fidelity of each.
 
 ---
 
